@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cw332j20wjhpt"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m3aos"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x76s7"]
+albedo_color = Color(0.63259006, 0.63259006, 0.63258994, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ktnt"]
+size = Vector3(0.37, 0.07, 0.025)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxvi1"]
+albedo_color = Color(0.6313726, 0.6313726, 0.6313726, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hq7rp"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bf5gv"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f8fyy"]
+size = Vector3(0.37, 0.07, 0.34)
+
+[node name="Crank" type="RigidBody3D" unique_id=263317982 groups=["interactable"]]
+collision_layer = 2
+continuous_cd = true
+
+[node name="Shaft" type="MeshInstance3D" parent="." unique_id=1311518339]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0.06)
+mesh = SubResource("CylinderMesh_m3aos")
+surface_material_override/0 = SubResource("StandardMaterial3D_x76s7")
+
+[node name="Arm" type="MeshInstance3D" parent="." unique_id=1924314433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0, 0.13)
+mesh = SubResource("BoxMesh_7ktnt")
+surface_material_override/0 = SubResource("StandardMaterial3D_rxvi1")
+
+[node name="Grip" type="MeshInstance3D" parent="." unique_id=487458418]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.3, 0, 0.24)
+mesh = SubResource("CylinderMesh_hq7rp")
+surface_material_override/0 = SubResource("StandardMaterial3D_bf5gv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1531260209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0, 0.17)
+shape = SubResource("BoxShape3D_f8fyy")

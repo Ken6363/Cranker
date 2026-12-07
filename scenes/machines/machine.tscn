@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c6ecst7y37gn3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpiym"]
+albedo_color = Color(0.19215687, 0.2, 0.19607843, 1)
+metallic = 0.6
+metallic_specular = 1.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_m3aos"]
+lightmap_size_hint = Vector2i(8, 4)
+material = SubResource("StandardMaterial3D_dpiym")
+inner_radius = 0.05
+outer_radius = 0.2
+rings = 8
+ring_segments = 3
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3aos"]
+size = Vector3(1.5, 1.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_js7ng"]
+albedo_color = Color(0.7944237, 0.7944238, 0.79442376, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m3aos"]
+material = SubResource("StandardMaterial3D_js7ng")
+size = Vector3(1.5, 1.5, 1)
+
+[node name="Machine" type="RigidBody3D" unique_id=310842712 groups=["machine"]]
+
+[node name="CrankSocket" type="Marker3D" parent="." unique_id=93418794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.55)
+
+[node name="Socket" type="MeshInstance3D" parent="CrankSocket" unique_id=199963007]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.052)
+mesh = SubResource("TorusMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=68887165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1118608314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_m3aos")

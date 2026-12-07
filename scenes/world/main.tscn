@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://5q4jnboeto3"]
+
+[ext_resource type="PackedScene" uid="uid://bpavolir53y2g" path="res://scenes/player/player.tscn" id="1_0wkb6"]
+[ext_resource type="PackedScene" uid="uid://btgk2gifxbuhj" path="res://scenes/world/environment.tscn" id="1_wbupf"]
+[ext_resource type="PackedScene" uid="uid://cw332j20wjhpt" path="res://scenes/player/crank.tscn" id="2_mli2r"]
+[ext_resource type="PackedScene" uid="uid://c6ecst7y37gn3" path="res://scenes/machines/machine.tscn" id="3_f8fyy"]
+[ext_resource type="PackedScene" uid="uid://df0plonm23e3s" path="res://scenes/ui/hud.tscn" id="5_7tdlr"]
+
+[node name="Main" type="Node3D" unique_id=1987125219]
+
+[node name="Environment" parent="." unique_id=1755136495 instance=ExtResource("1_wbupf")]
+
+[node name="Player" parent="." unique_id=1800873642 instance=ExtResource("1_0wkb6")]
+
+[node name="Crank" parent="." unique_id=263317982 instance=ExtResource("2_mli2r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2)
+
+[node name="Machine" parent="." unique_id=708778524 instance=ExtResource("3_f8fyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
+
+[node name="HUD" parent="." unique_id=1377688815 instance=ExtResource("5_7tdlr")]
