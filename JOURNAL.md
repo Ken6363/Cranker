@@ -65,5 +65,7 @@ so mabye I will get a team member or a models from the internet(with credit ofc)
 <img src="MdPictures/Dec7/DetachText.png" width="400px" alt="Picture of the interactive text ui 'E - DETACH CRANK'">
 
 Changed a lot of code to look better, be more intuitive, and figured out which mechanics will be implemented.
+and I understand why it is suggested to have team member.
+*also, I don't think I will commit a lot on this game because the progress is too slow*
 
 **Total time taken: 3 hours 45mins**
