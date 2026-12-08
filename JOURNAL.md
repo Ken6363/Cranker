@@ -5,7 +5,7 @@ Added a room, a player, a camera, an interaction ray, a crank.
 Sorted out my ideas on what this game will be about.
 *I forgot to add Hackatime for 2 hours*
 
-![alt text](Dec5-11-44.png)
+<img src="MdPictures/Dec5//Dec5-11-44.png">
 
 **Total time taken: 3 hour**
 
@@ -18,9 +18,9 @@ So the soundtrack is horrible and has 8 bars in total.
 Then I added the crank as an actual object that exists and tried to make it be able to be picked up,
 but then, I fell asleep.
 
-<img src="StartPosition.png" width="400px" alt="Picture of the crank in the air">
-<img src="FallingDown.png" width="400px" alt="Picture of the crank falling">
-<img src="OnTheGround.png" width="400px" alt="Picture of the crank on the ground">
+<img src="MdPictures/Dec5-6/StartPosition.png" width="400px" alt="Picture of the crank in the air">
+<img src="MdPictures/Dec5-6/FallingDown.png" width="400px" alt="Picture of the crank falling">
+<img src="MdPictures/Dec5-6/OnTheGround.png" width="400px" alt="Picture of the crank on the ground">
 
 **Total time taken: 1 hour**
 
@@ -33,13 +33,37 @@ I spent 2 hours trying to configure and find a good asset pack,
 but then I realized I didn't want to use one.
 Added a rounded roof, colored lights.
 
-<img src="BlenderRoof.png" width="800px" alt="Picture of the roof made in blender">
+<img src="MdPictures/Dec6/BlenderRoof.png" width="800px" alt="Picture of the roof made in blender">
 
 Added UI and a machine that the crank can be inserted into and out of.
 
-<img src="HoldingCrank.png" width="400px" alt="Picture of the">
-<img src="InsertedCrank.png" width="400px" alt="Picture of the">
+<img src="MdPictures/Dec6/HoldingCrank.png" width="400px" alt="Picture of the Crank in the players hand">
+<img src="MdPictures/Dec6/InsertedCrank.png" width="400px" alt="Picture of the Crank on the machine">
 
 **Total time taken: 3 hours 30 mins**
 
 ***Art time: 1 hour***
+
+## December 7:
+Removed the drop mechanic because:
+1. I have a better idea
+2. it was buggy and clips into walls
+
+Added shadows, Added a `crank_status` variable,
+Added interactive text,
+made it so that you can only attach the crank near the socket,
+
+<img src="MdPictures/Dec7/NoInteractWithBody.png" width="400px" alt="Picture of the crank not attaching to the machine">
+
+Tried to make some machine models in blender,
+I failed at making the models,
+I don't think I will have time to make the models,
+so mabye I will get a team member or a models from the internet(with credit ofc).
+
+<img src="MdPictures/Dec7/PickUpText.png" width="400px" alt="Picture of the interactive text ui 'E - PICK UP CRANK'">
+<img src="MdPictures/Dec7/AttachText.png" width="400px" alt="Picture of the interactive text ui 'E - ATTACH CRANK'">
+<img src="MdPictures/Dec7/DetachText.png" width="400px" alt="Picture of the interactive text ui 'E - DETACH CRANK'">
+
+Changed a lot of code to look better, be more intuitive, and figured out which mechanics will be implemented.
+
+**Total time taken: 3 hours 45mins**

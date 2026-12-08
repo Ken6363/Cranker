@@ -5,16 +5,16 @@
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_bv2si"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_i6vpw"]
-size = Vector3(0.2, 5, 50)
+size = Vector3(1, 5, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3vhr"]
-size = Vector3(0.2, 5, 50)
+size = Vector3(1, 5, 50)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mf8et"]
-size = Vector3(22, 5, 0.2)
+size = Vector3(22, 5, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y2swp"]
-size = Vector3(22, 5, 0.2)
+size = Vector3(22, 5, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_u5uno"]
 size = Vector3(22, 1, 50)
@@ -39,7 +39,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 shape = SubResource("CylinderShape3D_bv2si")
 
 [node name="WallNX" type="StaticBody3D" parent="Room" unique_id=1959307365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.9, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallNX" unique_id=1312025424]
 mesh = SubResource("BoxMesh_i6vpw")
@@ -48,7 +48,7 @@ mesh = SubResource("BoxMesh_i6vpw")
 shape = SubResource("BoxShape3D_d3vhr")
 
 [node name="WallX" type="StaticBody3D" parent="Room" unique_id=2033106476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 2.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallX" unique_id=1121774594]
 mesh = SubResource("BoxMesh_i6vpw")
@@ -57,7 +57,7 @@ mesh = SubResource("BoxMesh_i6vpw")
 shape = SubResource("BoxShape3D_d3vhr")
 
 [node name="WallNZ" type="StaticBody3D" parent="Room" unique_id=1388020409]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -24.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -24.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallNZ" unique_id=1441844122]
 mesh = SubResource("BoxMesh_mf8et")
@@ -66,7 +66,7 @@ mesh = SubResource("BoxMesh_mf8et")
 shape = SubResource("BoxShape3D_y2swp")
 
 [node name="WallZ" type="StaticBody3D" parent="Room" unique_id=503900303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 24.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 24.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallZ" unique_id=1785325058]
 mesh = SubResource("BoxMesh_mf8et")
@@ -92,18 +92,21 @@ environment = SubResource("Environment_45ccj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
 light_color = Color(1, 0.70980394, 0.54901963, 1)
 light_energy = 2.475
+shadow_enabled = true
 omni_range = 22.203976
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Lighting" unique_id=248629359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -12.5)
 light_color = Color(1, 0.70980394, 0.54901963, 1)
 light_energy = 2.475
+shadow_enabled = true
 omni_range = 22.203976
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="Lighting" unique_id=640111443]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 12.5)
 light_color = Color(1, 0.70980394, 0.54901963, 1)
 light_energy = 2.475
+shadow_enabled = true
 omni_range = 22.203976
 
 [node name="Details" type="Node3D" parent="." unique_id=65228287]

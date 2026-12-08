@@ -24,3 +24,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, -0.33, -0.85)
 [node name="InteractionRay" type="RayCast3D" parent="Head" unique_id=1090656262]
 target_position = Vector3(0, 0, -3)
 collision_mask = 3
+collide_with_areas = true

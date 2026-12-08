@@ -19,3 +19,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
 
 [node name="HUD" parent="." unique_id=1377688815 instance=ExtResource("5_7tdlr")]
+
+[connection signal="crank_state_text" from="Player" to="HUD" method="_on_player_crank_state_text"]
+[connection signal="e_interact_text" from="Player" to="HUD" method="_on_player_e_interact_text"]

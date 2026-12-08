@@ -13,6 +13,9 @@ outer_radius = 0.2
 rings = 8
 ring_segments = 3
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_js7ng"]
+radius = 0.25
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_m3aos"]
 size = Vector3(1.5, 1.5, 1)
 
@@ -24,13 +27,23 @@ material = SubResource("StandardMaterial3D_js7ng")
 size = Vector3(1.5, 1.5, 1)
 
 [node name="Machine" type="RigidBody3D" unique_id=310842712 groups=["machine"]]
+mass = 10.0
+continuous_cd = true
+linear_damp = 1.0
+angular_damp = 1.0
 
 [node name="CrankSocket" type="Marker3D" parent="." unique_id=93418794]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.5)
 
 [node name="Socket" type="MeshInstance3D" parent="CrankSocket" unique_id=199963007]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.052)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("TorusMesh_m3aos")
+
+[node name="SocketArea" type="Area3D" parent="CrankSocket" unique_id=384868394 groups=["crank_socket"]]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CrankSocket/SocketArea" unique_id=93513507]
+shape = SubResource("SphereShape3D_js7ng")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=68887165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
