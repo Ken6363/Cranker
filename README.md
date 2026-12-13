@@ -3,6 +3,9 @@
 A Game revolving around a crank, which cranks things, up to 11
 Made for The MFG Gambler's Jam, https://itch.io/jam/the-mfg-gamblers-jam
 
+WASD to Move, Space to jump
+E to interact, F to CRANK
+
 ## Credits
 link to the licenses of the credits
 https://creativecommons.org/licenses/by/4.0/
