@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c6ecst7y37gn3"]
 
+[ext_resource type="Script" uid="uid://7ace2hgyauvv" path="res://scripts/machines/machine.gd" id="1_dpiym"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dpiym"]
 albedo_color = Color(0.19215687, 0.2, 0.19607843, 1)
 metallic = 0.6
@@ -31,9 +33,12 @@ mass = 10.0
 continuous_cd = true
 linear_damp = 1.0
 angular_damp = 1.0
+script = ExtResource("1_dpiym")
 
 [node name="CrankSocket" type="Marker3D" parent="." unique_id=93418794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0.5)
+
+[node name="CrankPivot" type="Node3D" parent="CrankSocket" unique_id=1966982070]
 
 [node name="Socket" type="MeshInstance3D" parent="CrankSocket" unique_id=199963007]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)

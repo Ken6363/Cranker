@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqjbg5qjwh6nk"
-path="res://.godot/imported/HoldingCrank.png-b030c4db0a6195f06bdbf7353ad5715a.ctex"
+path="res://.godot/imported/HoldingCrank.png-4ca9c615fd29e31d1db473db227f17ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://HoldingCrank.png"
-dest_files=["res://.godot/imported/HoldingCrank.png-b030c4db0a6195f06bdbf7353ad5715a.ctex"]
+source_file="res://MdPictures/Dec6/HoldingCrank.png"
+dest_files=["res://.godot/imported/HoldingCrank.png-4ca9c615fd29e31d1db473db227f17ae.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

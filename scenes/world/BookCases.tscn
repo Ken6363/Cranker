@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dnh1qg5vr50d7"]
+
+[ext_resource type="PackedScene" uid="uid://cvxxtkq2mdvd" path="res://assets/models/wooden_bookcases_with_books_gltf/BookCases.gltf" id="1_oagfo"]
+
+[node name="Sketchfab_Scene" unique_id=535823640 instance=ExtResource("1_oagfo")]

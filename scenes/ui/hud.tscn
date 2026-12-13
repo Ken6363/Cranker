@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://df0plonm23e3s"]
 
 [ext_resource type="Script" uid="uid://d35drsdff3trh" path="res://scripts/ui/hud.gd" id="1_0mwgc"]
+[ext_resource type="Texture2D" uid="uid://b786jr1cxuap" path="res://assets/textures/ui/CrankGaugeNN.png" id="2_bo48s"]
+[ext_resource type="Texture2D" uid="uid://feqv6icy54ru" path="res://assets/textures/ui/CrankNeedle.png" id="3_8qguk"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1377688815]
 script = ExtResource("1_0mwgc")
@@ -70,3 +72,113 @@ theme_override_constants/outline_size = 2
 text = "E - Interact"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CrankGauge" type="Control" parent="UI" unique_id=1603749130]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="CrankFace" type="TextureRect" parent="UI/CrankGauge" unique_id=407618528]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bo48s")
+
+[node name="NeedlePivot" type="Control" parent="UI/CrankGauge" unique_id=2079343610]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 80.0
+offset_top = 150.0
+offset_right = -176.0
+offset_bottom = -106.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Needle" type="TextureRect" parent="UI/CrankGauge/NeedlePivot" unique_id=1904145549]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -149.0
+offset_right = 178.0
+offset_bottom = 107.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_8qguk")
+
+[node name="MaxLock" type="Control" parent="UI/CrankGauge" unique_id=254622880]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lock1" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=1672326046]
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(16, 142, 46, 146, 43, 161, 15, 160)
+
+[node name="Lock2" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=771977649]
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(20, 124, 50, 133, 45, 147, 16, 143)
+
+[node name="Lock3" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=1356095681]
+position = Vector2(5, -15)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(23, 122, 51, 139, 45, 149, 14, 142)
+
+[node name="Lock4" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=1511923149]
+position = Vector2(12, -31)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(31, 118, 52, 151, 43, 155, 15, 139, 22, 126)
+
+[node name="Lock5" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=1728561190]
+position = Vector2(26, -49)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(39, 121, 48, 165, 35, 169, 15, 136, 27, 127)
+
+[node name="Lock6" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=502597950]
+position = Vector2(44, -58)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(45, 123, 42, 172, 29, 174, 20, 131, 31, 126)
+
+[node name="Lock7" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=1917996893]
+position = Vector2(62, -67)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(56, 129, 33, 183, 23, 182, 26, 132, 42, 126)
+
+[node name="Lock8" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=2031183538]
+position = Vector2(72, -65)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(77, 138, 34, 184, 22, 181, 46, 127, 60, 129)
+
+[node name="Lock9" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=119805371]
+position = Vector2(81, -60)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(91, 154, 39, 187, 23, 179, 67, 134, 80, 142)
+
+[node name="Lock10" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=1186295755]
+position = Vector2(89, -48)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(101, 174, 33, 193, 28, 174, 82, 142, 93, 156)
+
+[node name="Lock11" type="Polygon2D" parent="UI/CrankGauge/MaxLock" unique_id=782909356]
+position = Vector2(91, -33)
+color = Color(0, 0, 0, 0.9411765)
+polygon = PackedVector2Array(101, 194, 33, 193, 32, 175, 99, 158, 100, 178)

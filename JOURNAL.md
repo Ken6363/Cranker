@@ -26,7 +26,7 @@ but then, I fell asleep.
 
 ***Art time: 1 hour 30 min***
 
-## December 6: 
+## December 6: Adding core mechanics (Day 2)
 Spent 1 hour on making the sound tarck better.
 Made the crank be able to be picked up and dropped.
 I spent 2 hours trying to configure and find a good asset pack,
@@ -44,7 +44,7 @@ Added UI and a machine that the crank can be inserted into and out of.
 
 ***Art time: 1 hour***
 
-## December 7:
+## December 7: Reworking stuff (Day 3)
 Removed the drop mechanic because:
 1. I have a better idea
 2. it was buggy and clips into walls
@@ -69,3 +69,44 @@ and I understand why it is suggested to have team member.
 *also, I don't think I will commit a lot on this game because the progress is too slow*
 
 **Total time taken: 3 hours 45mins**
+
+## December 9: Added a ui gauge for crank level (Day 5)
+
+Added some ui code, did some art. Made this beautiful Gauge for the crank level and stuff
+
+<img src="MdPictures/Dec9/NoGauge.png" width="400px" alt="Picture of the Gauge with no level">
+<img src="MdPictures/Dec9/Lv1.png" width="400px" alt="Picture of the Gauge with 1 level">
+<img src="MdPictures/Dec9/Lv2.png" width="400px" alt="Picture of the Gauge with 2 levels">
+
+*Writing this on Dec 10: I also made a needle pointer for It, I just forgot to include it*
+
+<img src="MdPictures/Dec9/FusePrompt.png" width="400px" alt="Picture of the Fuse Prompt">
+
+*This is showing the fuse prompt*
+
+I'm realizing that it is day 5 and I still haven't done much, I'm gonna do more.
+
+**Total time taken: 1 hour**
+
+***Art time: 1 hour***
+
+## December 10: Updated the environment
+
+I updated the environment with floor, columns, book shelves and decorations.
+
+*I fell asleep and didn't take any picture, journal, or commit*
+
+**Total time taken: 3 hours 10 mins**
+
+## December 11:
+
+I changed the lighting to not have any shadows beacuse it was causing weird issues.
+Made the crank actually crankable, added a system to grab the machine.
+
+## December 12:
+
+DID NOT JOURNAL
+
+## December 13:
+
+Submitted the game

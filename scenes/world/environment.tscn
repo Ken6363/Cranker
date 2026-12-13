@@ -1,30 +1,86 @@
 [gd_scene format=3 uid="uid://btgk2gifxbuhj"]
 
-[ext_resource type="PackedScene" uid="uid://drc63d5gqhxko" path="res://assets/models/Roof.glb" id="1_45ccj"]
+[ext_resource type="PackedScene" uid="uid://dklmpmn3d7xsw" path="res://assets/models/Roof.glb" id="1_45ccj"]
+[ext_resource type="PackedScene" uid="uid://c36f1mf463cac" path="res://assets/models/wooden_bookcases_with_books_gltf/victorian_bookcase_tall.tscn" id="2_bv2si"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_bv2si"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5uno"]
+albedo_color = Color(0.65599203, 0.65599203, 0.65599203, 1)
+metallic = 0.07
+metallic_specular = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bv2si"]
+size = Vector3(22, 1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bv2si"]
+albedo_color = Color(0.63259006, 0.63259006, 0.63259, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_i6vpw"]
+lightmap_size_hint = Vector2i(259, 306)
+material = SubResource("StandardMaterial3D_bv2si")
+add_uv2 = true
 size = Vector3(1, 5, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d3vhr"]
 size = Vector3(1, 5, 50)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6vpw"]
+albedo_color = Color(0.6313726, 0.6313726, 0.6313726, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_mf8et"]
-size = Vector3(22, 5, 1)
+lightmap_size_hint = Vector2i(119, 216)
+material = SubResource("StandardMaterial3D_i6vpw")
+add_uv2 = true
+size = Vector3(22, 10, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y2swp"]
-size = Vector3(22, 5, 1)
+size = Vector3(22, 10, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3vhr"]
+albedo_color = Color(0.1610392, 0.1610392, 0.1610392, 1)
+rim_enabled = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_u5uno"]
+lightmap_size_hint = Vector2i(364, 266)
+material = SubResource("StandardMaterial3D_d3vhr")
+add_uv2 = true
 size = Vector3(22, 1, 50)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fkm74"]
 size = Vector3(22, 1, 50)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y2swp"]
+albedo_color = Color(0.4045111, 0.40451115, 0.4045111, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m3aos"]
+lightmap_size_hint = Vector2i(14, 111)
+material = SubResource("StandardMaterial3D_y2swp")
+add_uv2 = true
+size = Vector3(1, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f7ovu"]
+size = Vector3(1, 10, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m3aos"]
+size = Vector3(2, 1.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mf8et"]
+albedo_color = Color(0.8118493, 0.7707152, 0.7260231, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f7ovu"]
+lightmap_size_hint = Vector2i(196, 171)
+material = SubResource("StandardMaterial3D_mf8et")
+add_uv2 = true
+size = Vector3(6.5, 0.5, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hq7rp"]
+size = Vector3(6.5, 0.5, 31)
+
 [sub_resource type="Environment" id="Environment_45ccj"]
 background_mode = 1
-background_color = Color(0.08965943, 0.089659445, 0.089659445, 1)
+background_color = Color(0.03882145, 0.054973617, 0.06842532, 1)
+background_energy_multiplier = 0.3
+ambient_light_color = Color(0.74554515, 0.7943631, 0.8435292, 1)
+glow_enabled = true
 
 [node name="Environment" type="Node3D" unique_id=1755136495]
 
@@ -34,9 +90,14 @@ background_color = Color(0.08965943, 0.089659445, 0.089659445, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
 
 [node name="Roof" parent="Room/Ceiling" unique_id=1623739463 instance=ExtResource("1_45ccj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Cylinder" parent="Room/Ceiling/Roof" index="0" unique_id=536463369]
+surface_material_override/0 = SubResource("StandardMaterial3D_u5uno")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Ceiling" unique_id=152790229]
-shape = SubResource("CylinderShape3D_bv2si")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4070702, 0)
+shape = SubResource("BoxShape3D_bv2si")
 
 [node name="WallNX" type="StaticBody3D" parent="Room" unique_id=1959307365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.5, 0)
@@ -57,7 +118,7 @@ mesh = SubResource("BoxMesh_i6vpw")
 shape = SubResource("BoxShape3D_d3vhr")
 
 [node name="WallNZ" type="StaticBody3D" parent="Room" unique_id=1388020409]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -24.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallNZ" unique_id=1441844122]
 mesh = SubResource("BoxMesh_mf8et")
@@ -66,7 +127,7 @@ mesh = SubResource("BoxMesh_mf8et")
 shape = SubResource("BoxShape3D_y2swp")
 
 [node name="WallZ" type="StaticBody3D" parent="Room" unique_id=503900303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 24.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Room/WallZ" unique_id=1785325058]
 mesh = SubResource("BoxMesh_mf8et")
@@ -83,30 +144,770 @@ mesh = SubResource("BoxMesh_u5uno")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Floor" unique_id=104123241]
 shape = SubResource("BoxShape3D_fkm74")
 
+[node name="Architechture" type="Node3D" parent="Room" unique_id=1187466706]
+
+[node name="NX" type="Node3D" parent="Room/Architechture" unique_id=2083941097]
+
+[node name="WallPillars" type="Node3D" parent="Room/Architechture/NX" unique_id=2045324477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, 0)
+
+[node name="CollisionShape3D" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=1374668865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D" unique_id=384697318]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D" unique_id=744176519]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D2" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=1788637229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D2" unique_id=1786997590]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D2" unique_id=167238219]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D3" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=1797855589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D3" unique_id=1395764584]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D3" unique_id=1975490234]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D4" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=1372438239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D4" unique_id=1365595001]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D4" unique_id=440795370]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D5" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=307328792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D5" unique_id=782707513]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D5" unique_id=345788724]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D6" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=1209527227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D6" unique_id=1498094874]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D6" unique_id=1668522224]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D7" type="StaticBody3D" parent="Room/Architechture/NX/WallPillars" unique_id=608510420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D7" unique_id=1969943282]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/WallPillars/CollisionShape3D7" unique_id=869022963]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="Pillars2" type="Node3D" parent="Room/Architechture/NX" unique_id=779934058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 0)
+
+[node name="CollisionShape3D" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=1739252933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D" unique_id=833318943]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D" unique_id=423404821]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D2" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=31038506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D2" unique_id=1794826203]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D2" unique_id=1712614767]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D3" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=28421415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D3" unique_id=1104728346]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D3" unique_id=820861305]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D4" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=433059371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D4" unique_id=766890716]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D4" unique_id=1237502166]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D5" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=727358227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D5" unique_id=766984699]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D5" unique_id=443384931]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D6" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=614488787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D6" unique_id=340145573]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D6" unique_id=1914596887]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D7" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=1128299354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D7" unique_id=1946866634]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/CollisionShape3D7" unique_id=1522180260]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="QuarterShelve" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=1476224508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars2/QuarterShelve" unique_id=1226332895 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars2/QuarterShelve" unique_id=396587258 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars2/QuarterShelve" unique_id=1491587501 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars2/QuarterShelve" unique_id=1575385577 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/QuarterShelve" unique_id=1668148241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="QuarterShelve2" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=499734672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 8)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars2/QuarterShelve2" unique_id=1312640798 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars2/QuarterShelve2" unique_id=1915451072 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars2/QuarterShelve2" unique_id=820842385 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars2/QuarterShelve2" unique_id=1568799677 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/QuarterShelve2" unique_id=2041774113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="QuarterShelve3" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=118441578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 16)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars2/QuarterShelve3" unique_id=1863954401 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars2/QuarterShelve3" unique_id=2008805901 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars2/QuarterShelve3" unique_id=980144886 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars2/QuarterShelve3" unique_id=159332261 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/QuarterShelve3" unique_id=976389925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="QuarterShelve4" type="StaticBody3D" parent="Room/Architechture/NX/Pillars2" unique_id=540950415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 24)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars2/QuarterShelve4" unique_id=1918837117 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars2/QuarterShelve4" unique_id=1425538420 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars2/QuarterShelve4" unique_id=1318841742 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars2/QuarterShelve4" unique_id=2132257694 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars2/QuarterShelve4" unique_id=576183924]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="Pillars3" type="Node3D" parent="Room/Architechture/NX" unique_id=1582298172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 0)
+
+[node name="CollisionShape3D" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=611333119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D" unique_id=60306046]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D" unique_id=1613654257]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D2" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=528416119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D2" unique_id=657153026]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D2" unique_id=1420490172]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D3" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=1271297800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D3" unique_id=1286684960]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D3" unique_id=14804180]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D4" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=43484227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D4" unique_id=143659006]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D4" unique_id=1777695835]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D5" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=989942604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D5" unique_id=1462256415]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D5" unique_id=399260631]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D6" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=1415642407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D6" unique_id=1263759895]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D6" unique_id=1619858965]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D7" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=256547263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D7" unique_id=39856533]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/CollisionShape3D7" unique_id=469256294]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="QuarterShelve" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=502758245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars3/QuarterShelve" unique_id=565886482 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars3/QuarterShelve" unique_id=156100449 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars3/QuarterShelve" unique_id=757548574 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars3/QuarterShelve" unique_id=1582462992 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/QuarterShelve" unique_id=1820542380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="QuarterShelve2" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=465963246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 8)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars3/QuarterShelve2" unique_id=815990967 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars3/QuarterShelve2" unique_id=881813354 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars3/QuarterShelve2" unique_id=2083431126 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars3/QuarterShelve2" unique_id=1805330695 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/QuarterShelve2" unique_id=277736066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="QuarterShelve3" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=136200541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 16)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars3/QuarterShelve3" unique_id=294904424 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars3/QuarterShelve3" unique_id=1036533973 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars3/QuarterShelve3" unique_id=653427893 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars3/QuarterShelve3" unique_id=1182249027 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/QuarterShelve3" unique_id=1715845099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="QuarterShelve4" type="StaticBody3D" parent="Room/Architechture/NX/Pillars3" unique_id=47255019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 24)
+
+[node name="Victorian Bookcase Tall" parent="Room/Architechture/NX/Pillars3/QuarterShelve4" unique_id=1542619808 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall2" parent="Room/Architechture/NX/Pillars3/QuarterShelve4" unique_id=2007272966 instance=ExtResource("2_bv2si")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall3" parent="Room/Architechture/NX/Pillars3/QuarterShelve4" unique_id=1684154490 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.5, 0, 0)
+
+[node name="Victorian Bookcase Tall4" parent="Room/Architechture/NX/Pillars3/QuarterShelve4" unique_id=1623835298 instance=ExtResource("2_bv2si")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.5, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Pillars3/QuarterShelve4" unique_id=2073904204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_m3aos")
+
+[node name="Floor2" type="StaticBody3D" parent="Room/Architechture/NX" unique_id=645555433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75, 2.5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/NX/Floor2" unique_id=370470653]
+mesh = SubResource("BoxMesh_f7ovu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/NX/Floor2" unique_id=780580648]
+shape = SubResource("BoxShape3D_hq7rp")
+
+[node name="X" type="Node3D" parent="Room/Architechture" unique_id=1000478848]
+
+[node name="WallPillars" type="Node3D" parent="Room/Architechture/X" unique_id=1635988551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 0)
+
+[node name="CollisionShape3D" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=20347489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D" unique_id=2008356624]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D" unique_id=1864729830]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D2" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=523474962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D2" unique_id=797053851]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D2" unique_id=834484517]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D3" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=1072716056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D3" unique_id=1427587295]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D3" unique_id=1613107413]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D4" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=646514109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D4" unique_id=2091439064]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D4" unique_id=1553322732]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D5" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=1513953610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D5" unique_id=293646058]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D5" unique_id=1551869031]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D6" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=1428986324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D6" unique_id=854384303]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D6" unique_id=71584798]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D7" type="StaticBody3D" parent="Room/Architechture/X/WallPillars" unique_id=1550024159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D7" unique_id=314370647]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/WallPillars/CollisionShape3D7" unique_id=1160728856]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="Pillars2" type="Node3D" parent="Room/Architechture/X" unique_id=870595887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 0)
+
+[node name="CollisionShape3D" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=1739388985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D" unique_id=544877531]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D" unique_id=2114917833]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D2" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=2147098831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D2" unique_id=1283544855]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D2" unique_id=254115801]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D3" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=322388941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D3" unique_id=1934021117]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D3" unique_id=1694702089]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D4" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=583587976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D4" unique_id=1516295115]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D4" unique_id=165920121]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D5" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=1722175476]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D5" unique_id=1973983424]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D5" unique_id=83960736]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D6" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=2041343554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D6" unique_id=1108364187]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D6" unique_id=216128337]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D7" type="StaticBody3D" parent="Room/Architechture/X/Pillars2" unique_id=2052291388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D7" unique_id=1057037659]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars2/CollisionShape3D7" unique_id=55654683]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="Pillars3" type="Node3D" parent="Room/Architechture/X" unique_id=56770717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0)
+
+[node name="CollisionShape3D" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=251100616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D" unique_id=1368768839]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D" unique_id=599278976]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D2" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=1438491918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D2" unique_id=1035746645]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D2" unique_id=2032027017]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D3" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=163127980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D3" unique_id=342100176]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D3" unique_id=585775257]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D4" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=1140281829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D4" unique_id=621236172]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D4" unique_id=2089410967]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D5" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=865439607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D5" unique_id=1435783973]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D5" unique_id=1525335982]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D6" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=963831402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -16)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D6" unique_id=1292915171]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D6" unique_id=1958944873]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="CollisionShape3D7" type="StaticBody3D" parent="Room/Architechture/X/Pillars3" unique_id=1866701053]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -24)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D7" unique_id=1730749440]
+mesh = SubResource("BoxMesh_m3aos")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Pillars3/CollisionShape3D7" unique_id=1396412743]
+shape = SubResource("BoxShape3D_f7ovu")
+
+[node name="Floor2" type="StaticBody3D" parent="Room/Architechture/X" unique_id=1500232468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 2.5, 8)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/Architechture/X/Floor2" unique_id=1151377194]
+mesh = SubResource("BoxMesh_f7ovu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/Architechture/X/Floor2" unique_id=1019479588]
+shape = SubResource("BoxShape3D_hq7rp")
+
+[node name="NZ" type="Node3D" parent="Room/Architechture" unique_id=1077933583]
+
+[node name="Z" type="Node3D" parent="Room/Architechture" unique_id=1824831439]
+
 [node name="Lighting" type="Node3D" parent="." unique_id=540796416]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting" unique_id=261769669]
 environment = SubResource("Environment_45ccj")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Lighting" unique_id=607422978]
+[node name="OmniLight3D" type="OmniLight3D" parent="Lighting" unique_id=883282871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.8, 20)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lighting" unique_id=1814743684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.8, 12)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lighting" unique_id=282179854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.8, 4)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lighting" unique_id=1076919102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.8, -4)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="CeilingLights" type="Node3D" parent="Lighting" unique_id=1636733501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
-light_color = Color(1, 0.70980394, 0.54901963, 1)
-light_energy = 2.475
-shadow_enabled = true
-omni_range = 22.203976
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="Lighting" unique_id=248629359]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, -12.5)
-light_color = Color(1, 0.70980394, 0.54901963, 1)
-light_energy = 2.475
-shadow_enabled = true
-omni_range = 22.203976
+[node name="X" type="Node3D" parent="Lighting/CeilingLights" unique_id=1817188766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0)
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="Lighting" unique_id=640111443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 12.5)
-light_color = Color(1, 0.70980394, 0.54901963, 1)
-light_energy = 2.475
+[node name="OmniLight3D1" type="OmniLight3D" parent="Lighting/CeilingLights/X" unique_id=1413633712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lighting/CeilingLights/X" unique_id=1396624716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lighting/CeilingLights/X" unique_id=761676438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lighting/CeilingLights/X" unique_id=2052655122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Lighting/CeilingLights/X" unique_id=366729904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Lighting/CeilingLights/X" unique_id=738241270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="NX" type="Node3D" parent="Lighting/CeilingLights" unique_id=210770206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 0)
+
+[node name="OmniLight3D1" type="OmniLight3D" parent="Lighting/CeilingLights/NX" unique_id=669170513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Lighting/CeilingLights/NX" unique_id=1913310080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Lighting/CeilingLights/NX" unique_id=1774463304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lighting/CeilingLights/NX" unique_id=763768103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Lighting/CeilingLights/NX" unique_id=1340474059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Lighting/CeilingLights/NX" unique_id=649522974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+light_color = Color(1, 0.8392157, 0.7529412, 1)
+light_energy = 0.05
+light_bake_mode = 1
+shadow_opacity = 0.7
+shadow_blur = 1.1
+omni_range = 14.5
+
+[node name="LightmapGI" type="LightmapGI" parent="Lighting" unique_id=211327529]
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Lighting" unique_id=715259794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.8, 20)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
 shadow_enabled = true
-omni_range = 22.203976
+omni_range = 7.5
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Lighting" unique_id=454093097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.8, 12)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Lighting" unique_id=1175420920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.8, 4)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Lighting" unique_id=718158882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.8, -4)
+light_color = Color(0.73333335, 0.8509804, 0.7921569, 1)
+light_energy = 0.1
+light_specular = 3.0
+shadow_enabled = true
+omni_range = 7.5
 
 [node name="Details" type="Node3D" parent="." unique_id=65228287]
+
+[editable path="Room/Ceiling/Roof"]
