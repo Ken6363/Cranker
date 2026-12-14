@@ -10,6 +10,7 @@ var is_cranking: bool = false
 var crank_progress: float = 0.0
 var machine_level: int = 0
 var player: CharacterBody3D
+var player_in_wind = false
 
 @onready var crank_pivot: Node3D = $CrankSocket/CrankPivot
 @onready var hud = $"../HUD"
@@ -40,6 +41,7 @@ func _physics_process(delta: float) -> void:
 	apply_wind(delta)
 
 func apply_wind(delta) -> void:
+	player_in_wind = false
 	var strength = wind_force * machine_level
 	for body in wind_area.get_overlapping_bodies():
 		if body == self:
@@ -50,7 +52,10 @@ func apply_wind(delta) -> void:
 			body.apply_central_force(direction * strength)
 		elif body is CharacterBody3D:
 			var direction = global_basis.z
-			body.velocity += direction * strength * delta
+			body.wind_velocity = direction * strength * delta
+			player_in_wind = true
+	if player_in_wind == false:
+		player.wind_velocity = Vector3.ZERO
 
 func update_wind_visuals() -> void:
 	wind_particles.emitting = machine_level > 0

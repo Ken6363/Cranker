@@ -21,6 +21,8 @@ var attached_socket: Marker3D = null
 var held_machine: RigidBody3D = null
 var attached_machine: RigidBody3D = null
 var target = null
+var wind_velocity: Vector3 = Vector3.ZERO
+var initial_crank = null
 
 enum CrankState {INITIAL = 0, HELD = 1, ATTACHED = 2}
 var crank_state: CrankState = CrankState.INITIAL
@@ -48,6 +50,7 @@ func get_interact() -> String:
 	
 	if target.is_in_group("interactable"):
 		if crank_state == CrankState.INITIAL:
+			initial_crank = target
 			return "PICK_UP"
 		elif crank_state == CrankState.HELD:
 			return "FUSE"
@@ -98,7 +101,7 @@ func crank_attach() -> void:
 	return
 
 func crank_detach() -> void:
-	pick_up_crank(target.get_node("../CrankPivot/Crank"))
+	pick_up_crank(initial_crank)
 	held_crank.get_node("CollisionShape3D").disabled = false
 	attached_machine = null
 	change_machine_level.emit(0)
@@ -179,6 +182,7 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
+	velocity += wind_velocity
 	
 	move_and_slide()
 	update_held_machine()
