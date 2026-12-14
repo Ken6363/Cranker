@@ -22,9 +22,9 @@ but then, I fell asleep.
 <img src="MdPictures/Dec5-6/FallingDown.png" width="400px" alt="Picture of the crank falling">
 <img src="MdPictures/Dec5-6/OnTheGround.png" width="400px" alt="Picture of the crank on the ground">
 
-**Total time taken: 1 hour**
+**Total time taken: 1 hour** (Project total time: 4 hours)
 
-***Art time: 1 hour 30 min***
+***Art time: 1 hour 30 mins***
 
 ## December 6: Adding core mechanics (Day 2)
 Spent 1 hour on making the sound tarck better.
@@ -40,9 +40,9 @@ Added UI and a machine that the crank can be inserted into and out of.
 <img src="MdPictures/Dec6/HoldingCrank.png" width="400px" alt="Picture of the Crank in the players hand">
 <img src="MdPictures/Dec6/InsertedCrank.png" width="400px" alt="Picture of the Crank on the machine">
 
-**Total time taken: 3 hours 30 mins**
+**Total time taken: 3 hours 30 mins** (Project total time: 7 hours 30 mins)
 
-***Art time: 1 hour***
+***Art time: 1 hour*** (Art total time: 2 hours 30 mins)
 
 ## December 7: Reworking stuff (Day 3)
 Removed the drop mechanic because:
@@ -68,7 +68,7 @@ Changed a lot of code to look better, be more intuitive, and figured out which m
 and I understand why it is suggested to have team member.
 *also, I don't think I will commit a lot on this game because the progress is too slow*
 
-**Total time taken: 3 hours 45mins**
+**Total time taken: 3 hours 45mins** (Project total time: 11 hours 15 mins)
 
 ## December 9: Added a ui gauge for crank level (Day 5)
 
@@ -86,9 +86,9 @@ Added some ui code, did some art. Made this beautiful Gauge for the crank level 
 
 I'm realizing that it is day 5 and I still haven't done much, I'm gonna do more.
 
-**Total time taken: 1 hour**
+**Total time taken: 1 hour** (Project total time: 12 hours 15 mins)
 
-***Art time: 1 hour***
+***Art time: 1 hour*** (Art total time: 3 hours 30 mins)
 
 ## December 10: Updated the environment
 
@@ -96,17 +96,36 @@ I updated the environment with floor, columns, book shelves and decorations.
 
 *I fell asleep and didn't take any picture, journal, or commit*
 
-**Total time taken: 3 hours 10 mins**
+**Total time taken: 3 hours 10 mins** (Project total time: 15 hours 25 mins)
 
 ## December 11:
 
 I changed the lighting to not have any shadows beacuse it was causing weird issues.
 Made the crank actually crankable, added a system to grab the machine.
 
+**Total time taken: 1 hour 45 mins** (Project total time: 17 hours 10 mins)
+
 ## December 12:
 
 DID NOT JOURNAL
 
+**Total time taken: 3 hours 10 mins** (Project total time: 20 hours 20 mins)
+
 ## December 13:
 
-Submitted the game
+Submitted the game, fixed bugs, added cover art.
+
+**Total time taken: 1 hour 15 mins**
+
+***Art time: 20 mins***
+
+
+## Finished stats
+
+**Total project time: 21 hours 35 mins**
+
+**Time on Hackatime: 19h 50m**
+
+**Total art time: 3 hours 50 mins**
+
+### **Total combined project time: 25 hours 25 mins**
