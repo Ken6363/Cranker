@@ -7,11 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://df0plonm23e3s" path="res://scenes/ui/hud.tscn" id="5_7tdlr"]
 [ext_resource type="PackedScene" uid="uid://b25ygke2eaucb" path="res://scenes/machines/fan.tscn" id="6_tt8nk"]
 [ext_resource type="PackedScene" uid="uid://8v4spul5kv7q" path="res://scenes/world/block.tscn" id="7_6r0uj"]
-[ext_resource type="AudioStream" uid="uid://dg3fjbigwyumd" path="res://assets/audio/CrankerMusic.wav" id="8_j0r68"]
-
-[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_j0r68"]
-stream_count = 1
-stream_0 = ExtResource("8_j0r68")
 
 [node name="Main" type="Node3D" unique_id=1987125219]
 
@@ -145,12 +140,6 @@ transform = Transform3D(-0.99909455, 0, 0.042544544, 0, 1, 0, -0.042544544, 0, -
 
 [node name="Block28" parent="Blocks" unique_id=758805924 instance=ExtResource("7_6r0uj")]
 transform = Transform3D(-0.99909455, 0, 0.042544544, 0, 1, 0, -0.042544544, 0, -0.99909455, 0.2774696, 1.5764601, 1.3825505)
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1663984142]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2042146, 0)
-stream = SubResource("AudioStreamPlaylist_j0r68")
-volume_db = -8.954
-autoplay = true
 
 [connection signal="change_crank_level" from="Player" to="HUD" method="_on_player_change_crank_level"]
 [connection signal="change_crank_state" from="Player" to="HUD" method="_on_player_change_crank_state"]
