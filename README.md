@@ -17,6 +17,8 @@ E to interact, F to CRANK.
 
 Collect cranks to crank it up more, up to 11
 
+### Itch.io: https://k369.itch.io/cranker
+
 ## Credits
 
 Links to the licenses for the credits
